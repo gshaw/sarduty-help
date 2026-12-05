@@ -5,7 +5,6 @@ weight: 7
 lastmod: 2026-12-04
 keywords: [signature, president, letterhead, SRVTC, SARVAC, configure, first time, template, wording, before January]
 ---
-<!-- cspell:ignore SRVTC SARVAC -->
 
 SAR Duty emails no tax credit letter until your team has a mailing address, a signer, and a signer's title. The hours on a letter come from a tag on each activity.
 

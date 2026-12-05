@@ -131,7 +131,7 @@ one by hand or take one from a real team. To change a picture, change its topic 
 and shoot it again:
 
 ```sh
-tools/help-shots/shoot.sh team-letters   # in the app's checkout; copies the PNGs here
+tools/help-shots/shoot.sh letters   # in the app's checkout; copies the PNGs here
 ```
 
 A picture's name starts with its topic (`letters-list.png`), except Get started's, which

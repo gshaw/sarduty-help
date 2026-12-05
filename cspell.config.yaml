@@ -18,4 +18,6 @@ words:
   - llms # /llms.txt, the list of pages for agents
   - noindex
   - sarduty
+  - SARVAC # the national association; what people search tax credit letters by
   - signup # sarduty.com/signup
+  - SRVTC # the tax credit's short name, a search keyword

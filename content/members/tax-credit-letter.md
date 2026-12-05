@@ -1,11 +1,10 @@
 ---
 title: Get your tax credit letter
 description: Your team emails it to you as a PDF after the year ends. On a team with member logins, it is also on Your membership.
-weight: 3
+weight: 4
 lastmod: 2026-12-04
 keywords: [SRVTC, SARVAC, tax receipt, tax letter, income tax, taxes, volunteer hours, lost, resend, not received, print, wrong hours]
 ---
-<!-- cspell:ignore SRVTC SARVAC -->
 
 A tax credit letter says how many hours you volunteered with your team in one year. A team admin makes it once the year is over.
 

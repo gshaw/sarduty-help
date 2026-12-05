@@ -5,7 +5,6 @@ weight: 1
 lastmod: 2026-12-04
 keywords: [SRVTC, SARVAC, tax receipt, tax letter, income tax, taxes, volunteer credit, year end, send, resend, reissue, redo, mistake, correct]
 ---
-<!-- cspell:ignore SRVTC SARVAC -->
 
 A tax credit letter says how many hours a member volunteered with your team in one year. The member keeps it to claim the search and rescue volunteers amount on line 31240 of their tax return.
 
