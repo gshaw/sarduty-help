@@ -8,7 +8,7 @@ keywords: [reader, scanner, hardware, kiosk, tablet, iPad, barcode, USB, Bluetoo
 
 The device opens SAR Duty's Take attendance page in its browser and reads each ID card with its camera.
 
-![Take attendance on an iPad. A green band reads Cameron Ruiz arrived at 20:17](door-scan.png)
+![Take attendance on an iPad. A green band reads Cameron Ruiz arrived at 20:17](scan.png)
 
 ## What works
 

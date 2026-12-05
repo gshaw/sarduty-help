@@ -10,7 +10,7 @@
       </div>
       <p class="hint">{{ .Params.demo }}</p>
     </div>
-    {{ partial "shot.html" (dict "name" "hero" "alt" .Params.picture "page" . "eager" true) }}
+    {{ partial "shot.html" (dict "name" "scan" "alt" .Params.picture "page" . "eager" true) }}
   </div>
 </section>
 {{ range $i, $section := site.Sections.ByWeight }}

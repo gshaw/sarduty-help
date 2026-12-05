@@ -40,11 +40,9 @@
       results.hidden = true;
       return;
     }
-    const found = pages
-      .map((page) => [score(page, terms), page])
-      .filter(([points]) => points > 0)
-      .sort((a, b) => b[0] - a[0])
-      .slice(0, 8);
+    const scored = pages.map((page) => [score(page, terms), page]).sort((a, b) => b[0] - a[0]);
+    // A page that only mentions the words in passing is noise beside one that is about them.
+    const found = scored.filter(([points]) => points > 0 && points >= scored[0][0] / 2).slice(0, 8);
     results.replaceChildren(
       ...(found.length
         ? found.map(([, page]) => {

@@ -20,7 +20,7 @@ SAR Duty is a website. Nobody installs anything: not members, not team admins, a
 
 3. At an activity, they open Wallet and hold the card up to the camera at the door.
 
-   ![A green band on the iPad at the door reads Cameron Ruiz arrived at 20:17](door-scan.png)
+   ![A green band on the iPad at the door reads Cameron Ruiz arrived at 20:17](scan.png)
 
 ## No phone, or no Wallet?
 
