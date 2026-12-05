@@ -54,7 +54,7 @@ To ask again, do steps 4 to 7 again. Only members who still have no reply get an
 
 ## Good to know
 
-- **Who gets no email.** A member who already replied, a retiring member, a member with no email in D4H, and a member who turned these emails off. The page says who and why before you send.
+- **Who gets no email.** A member who already replied, a retiring member, a member with no email in your team's records, and a member who turned these emails off. The page says who and why before you send.
 - **Members can turn these emails off.** With **Turn off invitation reminders** at the bottom of the email, or in their account settings. That stops the email from every activity.
 - **Members can reply in SAR Duty too.** A member who logs in has the same two buttons on their Dashboard and on the activity's page. That needs member logins: see [Turn on member logins](/team/member-logins/).
 - **Asking closes when the activity starts.** From then nobody can be asked, and the reply page takes no more replies.

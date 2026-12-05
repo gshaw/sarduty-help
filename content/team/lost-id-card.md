@@ -65,5 +65,3 @@ Their **ID card** tab then has one button, **Cancel ID card**. Use it if they sh
 - **No photo, no new card.** SAR Duty won't issue a card to a member with no photo. See [Add a member's photo](/team/member-photos/).
 - **Lost the email, not the card.** **Email ID card** sends the member the same card again. Nothing is cancelled.
 - **Who cancelled it.** The member's **History** tab says who cancelled the card, and when.
-
-Next: [Add a member's photo](/team/member-photos/)
