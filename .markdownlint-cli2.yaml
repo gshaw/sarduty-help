@@ -1,0 +1,4 @@
+ignores:
+  - "public/**"
+  - "resources/**"
+  - ".claude/**"

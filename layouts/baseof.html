@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="site-bar">
+    <div class="site-bar-inner wrap">
+      <a class="brand" href="{{ site.Params.app }}">SAR <span>Duty</span></a>
+      <span class="site-bar-slash" aria-hidden="true">/</span>
+      <a class="site-bar-area" href="/">Help</a>
+      <form class="search" id="search" role="search" action="/" hidden>
+        <label class="visually-hidden" for="search-input">Search help</label>
+        <input id="search-input" type="search" name="q" placeholder="Search help" autocomplete="off" spellcheck="false">
+        <div class="search-results" id="search-results" hidden></div>
+      </form>
+      <a class="site-bar-link" href="{{ site.Params.app }}/login">Log in</a>
+    </div>
+  </header>
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer wrap">
+    <p>
+      <a href="/">SAR Duty Help</a>
+      · <a href="{{ site.Params.app }}">SAR Duty</a>
+      · <a href="{{ site.Params.app }}/demo">Try a demo</a>
+      · <a href="{{ site.Params.app }}/terms">Terms</a>
+      · <a href="{{ site.Params.app }}/privacy">Privacy</a>
+      · <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+    </p>
+  </footer>
+  {{- $js := resources.Get "js/search.js" | minify | fingerprint }}
+  <script defer src="{{ $js.RelPermalink }}" data-index="{{ "index.json" | relURL }}" data-email="{{ site.Params.email }}"></script>
+</body>
+</html>

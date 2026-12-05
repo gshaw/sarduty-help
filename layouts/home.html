@@ -1,0 +1,30 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="wrap hero-split">
+    <div>
+      <h1>{{ .Params.heading }}</h1>
+      <p class="lead">{{ .Params.lead }}</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="{{ (site.GetPage "/start").RelPermalink }}">Get started</a>
+        <a class="btn" href="{{ site.Params.app }}/demo">Try a demo</a>
+      </div>
+      <p class="hint">{{ .Params.demo }}</p>
+    </div>
+    {{ partial "shot.html" (dict "name" "hero" "alt" .Params.picture "page" . "eager" true) }}
+  </div>
+</section>
+{{ range $i, $section := site.Sections.ByWeight }}
+<section class="section{{ if eq (mod $i 2) 1 }} is-alt{{ end }}">
+  <div class="wrap">
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p class="lead">{{ .Description }}</p>
+    {{ partial "pages.html" . }}
+  </div>
+</section>
+{{ end }}
+<section class="section">
+  <div class="wrap measure">
+    {{ .Content }}
+  </div>
+</section>
+{{ end }}

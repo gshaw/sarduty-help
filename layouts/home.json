@@ -1,0 +1,13 @@
+{{- /* What the search box reads (assets/js/search.js): every page's words, and the
+       words people use for it that the page doesn't (`keywords` in front matter). */ -}}
+{{- $pages := slice -}}
+{{- range site.RegularPages -}}
+  {{- $pages = $pages | append (dict
+      "title" .Title
+      "url" .RelPermalink
+      "section" .CurrentSection.Title
+      "description" .Description
+      "keywords" (delimit (.Params.keywords | default slice) " ")
+      "text" .Plain) -}}
+{{- end -}}
+{{- $pages | jsonify -}}

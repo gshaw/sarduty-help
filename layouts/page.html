@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{- if not .Description }}{{ errorf "%s: needs a description, the one-line answer" .File.Path }}{{ end }}
+{{- if .Lastmod.IsZero }}{{ errorf "%s: needs lastmod, the day its facts were last checked" .File.Path }}{{ end }}
+<div class="wrap page">
+  <article>
+    <p class="crumbs"><a href="/">Help</a> › <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a></p>
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ .Description }}</p>
+    <div class="prose">{{ .Content }}</div>
+    {{- $pages := .CurrentSection.RegularPages.ByWeight }}
+    {{- $next := false }}
+    {{- range $i, $page := $pages }}
+      {{- if and (eq $page $) (lt (add $i 1) (len $pages)) }}{{ $next = index $pages (add $i 1) }}{{ end }}
+    {{- end }}
+    {{- if and .CurrentSection.Params.steps $next }}
+    <p class="next"><a class="btn btn-primary" href="{{ $next.RelPermalink }}">Next: {{ $next.Title }}</a></p>
+    {{- end }}
+    <div class="small-print">
+      <p>
+        Checked {{ .Lastmod.Format "Jan 2, 2006" }}.
+        Something missing or wrong on this page?
+        <a href="mailto:{{ site.Params.email }}?subject=Help%20page:%20{{ .Title }}">Email {{ site.Params.email }}</a>.
+      </p>
+    </div>
+  </article>
+  {{ partial "sidenav.html" . }}
+</div>
+{{ end }}

@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="wrap page">
+  <article>
+    <p class="crumbs"><a href="/">Help</a></p>
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ .Description }}</p>
+    {{ partial "pages.html" . }}
+    <div class="prose">{{ .Content }}</div>
+  </article>
+  {{ partial "sidenav.html" . }}
+</div>
+{{ end }}

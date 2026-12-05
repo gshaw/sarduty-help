@@ -1,0 +1,19 @@
+# cspell:ignore robotstxt
+baseURL = "https://help.sarduty.com/"
+title = "SAR Duty Help"
+disableHugoGeneratorInject = true
+# No sitemap, robots.txt or feed: see "Deliberate decisions" in AGENTS.md.
+disableKinds = ["taxonomy", "term", "rss", "sitemap", "robotstxt"]
+
+# The home page is also built as /index.json, the list the search box reads.
+[outputs]
+home = ["html", "json"]
+
+# A picture on its own line is a figure, not a paragraph (layouts/_markup/render-image.html).
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
+
+[params]
+description = "Help for search and rescue teams using SAR Duty: sign up, ID cards, and attendance at the door."
+app = "https://sarduty.com"
+email = "support@sarduty.com"

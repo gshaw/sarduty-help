@@ -1,0 +1,11 @@
+<nav class="side-nav" aria-label="Help pages">
+  {{- $current := . }}
+  {{- range site.Sections.ByWeight }}
+  <h2><a href="{{ .RelPermalink }}"{{ if eq . $current }} aria-current="page"{{ end }}>{{ .Title }}</a></h2>
+  <ul>
+    {{- range .RegularPages.ByWeight }}
+    <li><a href="{{ .RelPermalink }}"{{ if eq . $current }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</nav>

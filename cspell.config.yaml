@@ -1,0 +1,19 @@
+---
+$schema: "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json"
+version: "0.2"
+language: "en,en-GB" # Canadian spelling: colour and centre, with -ize
+allowCompoundWords: true
+ignorePaths:
+  - ".git"
+  - ".claude"
+  - "public"
+  - "resources"
+  - "cspell.*"
+  - "assets/css/tokens.css" # the app's file, copied as it is
+  - "static/fonts"
+  - "layouts" # Hugo templates, not prose
+words:
+  - devhost
+  - gshaw
+  - sarduty
+  - signup # sarduty.com/signup

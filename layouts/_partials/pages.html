@@ -1,0 +1,15 @@
+{{- /* A section's pages, each with its one-line answer. A section with `steps: true`
+       numbers them: they are done in order. */ -}}
+{{- if .Params.steps }}
+<ol class="steps">
+  {{- range .RegularPages.ByWeight }}
+  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><p>{{ .Description }}</p></li>
+  {{- end }}
+</ol>
+{{- else }}
+<ul class="answers">
+  {{- range .RegularPages.ByWeight }}
+  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><p>{{ .Description }}</p></li>
+  {{- end }}
+</ul>
+{{- end }}

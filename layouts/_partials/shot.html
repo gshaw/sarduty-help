@@ -1,0 +1,10 @@
+{{- /* A screenshot from assets/shots, by name. Shots are 2x PNGs, shown at half their
+       pixel size at most, and linked to the full picture so a phone can zoom in. */ -}}
+{{- $shot := resources.Get (printf "shots/%s.png" .name) -}}
+{{- if not $shot }}{{ errorf "%s: no screenshot named assets/shots/%s.png" .page.File.Path .name }}{{ end -}}
+{{- if not .alt }}{{ errorf "%s: the screenshot %s needs alt text" .page.File.Path .name }}{{ end -}}
+{{- $file := $shot | fingerprint -}}
+{{- $width := div $shot.Width 2 -}}
+<figure class="shot{{ if lt $width 520 }} is-phone{{ else if lt $width 900 }} is-tablet{{ end }}">
+  <a href="{{ $file.RelPermalink }}"><img src="{{ $file.RelPermalink }}" width="{{ $shot.Width }}" height="{{ $shot.Height }}" style="max-width: {{ $width }}px" alt="{{ .alt }}"{{ if not .eager }} loading="lazy"{{ end }}></a>
+</figure>

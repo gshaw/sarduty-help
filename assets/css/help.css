@@ -1,0 +1,201 @@
+/* The help site's own styles, on the app's tokens (tokens.css, copied from the app by
+   `mise run brand`). The top bar, buttons, links and focus ring are drawn as the app
+   draws them; use a token, never a colour or size written here. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+  color: var(--text);
+  background: var(--bg);
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+a:hover { color: var(--link-hover); text-decoration-thickness: 3px; }
+a:focus-visible {
+  outline: 3px solid transparent;
+  color: #0b0c0c;
+  background: var(--focus);
+  box-shadow: 0 -2px var(--focus), 0 4px #0b0c0c;
+  text-decoration: none;
+}
+input:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; box-shadow: inset 0 0 0 2px #0b0c0c; }
+
+.wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: var(--sp-4); }
+@media (width >= 40rem) { .wrap { padding-inline: var(--sp-6); } }
+.measure > * { max-width: 42rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--sp-2); top: -100px; z-index: 40; padding: var(--sp-2) var(--sp-3); }
+.skip:focus { top: var(--sp-2); }
+
+.lead { font-size: var(--fs-lg); line-height: var(--lh-lg); color: var(--text-muted); }
+.hint { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--text-muted); }
+
+/* The top bar, as the app's: navy, with the yellow rule under it. */
+.site-bar { background: var(--nav); color: #fff; border-bottom: 4px solid var(--accent); }
+.site-bar-inner { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; }
+.site-bar a { color: #fff; text-decoration: none; }
+.site-bar a:focus-visible { color: #0b0c0c; }
+.brand { font-weight: 700; font-size: var(--fs-lg); line-height: var(--lh-lg); white-space: nowrap; }
+.brand span { color: var(--accent); }
+.site-bar-slash { color: rgb(255 255 255 / 0.45); font-size: var(--fs-lg); font-weight: 300; }
+.site-bar-area { font-weight: 600; }
+.site-bar-link { font-weight: 600; white-space: nowrap; }
+.site-bar-link:hover, .site-bar-area:hover, .brand:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* Search sits at the bar's far end and drops its results under itself. Without the
+   script it stays hidden, since it has nothing to search with. */
+.search { position: relative; flex: 1; min-width: 0; max-width: 26rem; margin-left: auto; }
+.search input {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  padding: var(--sp-1) var(--sp-3);
+  font: inherit;
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: var(--radius);
+}
+.search input::placeholder { color: rgb(255 255 255 / 0.7); }
+.search-results {
+  position: absolute;
+  inset: calc(100% + var(--sp-2)) 0 auto;
+  z-index: 30;
+  max-height: 420px;
+  overflow-y: auto;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.18);
+}
+.search-results a { display: block; padding: var(--sp-2) var(--sp-3); color: var(--text); border-bottom: 1px solid var(--border-subtle); }
+.search-results a:last-child { border-bottom: 0; }
+.search-results a:hover, .search-results a:focus-visible { background: var(--row-hover); box-shadow: none; color: var(--text); text-decoration: none; }
+.search-results b { display: block; color: var(--link); }
+.search-results span { display: block; font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--text-muted); }
+.search-results p { padding: var(--sp-3); color: var(--text-muted); }
+@media (width < 40rem) {
+  .site-bar-link { display: none; }
+  .search { position: static; }
+  .search-results { inset: 100% var(--sp-2) auto; }
+  .site-bar { position: relative; }
+}
+
+/* Buttons, as the app's: flat, with a hard bottom edge. */
+.btn {
+  --btn-bg: var(--surface-alt);
+  --btn-fg: var(--text);
+  --btn-edge: color-mix(in srgb, var(--surface-alt) 55%, var(--text));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  padding: 6px var(--sp-4);
+  border-radius: var(--radius-btn);
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  box-shadow: 0 2px 0 var(--btn-edge);
+  text-decoration: none;
+  margin-bottom: 2px;
+}
+.btn:hover { color: var(--btn-fg); background: color-mix(in srgb, var(--btn-bg) 85%, #000); }
+.btn-primary { --btn-bg: var(--primary); --btn-fg: var(--on-fill); --btn-edge: color-mix(in srgb, var(--primary) 55%, #000); }
+
+.hero { background: linear-gradient(180deg, var(--surface-alt), var(--bg)); padding-block: var(--sp-12) var(--sp-8); }
+.hero-split { display: grid; gap: var(--sp-8); align-items: center; }
+@media (width >= 60rem) { .hero-split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-12); } }
+.hero h1 { font-size: var(--fs-2xl); line-height: var(--lh-2xl); letter-spacing: -0.015em; margin-bottom: var(--sp-4); text-wrap: balance; }
+@media (width >= 40rem) { .hero h1 { font-size: 44px; line-height: 52px; } }
+.hero .lead { margin-bottom: var(--sp-6); }
+.cta { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-bottom: var(--sp-3); }
+
+.section { padding-block: var(--sp-12); }
+.section.is-alt { background: var(--surface-alt); }
+.section h2 { font-size: var(--fs-xl); line-height: var(--lh-xl); margin-bottom: var(--sp-1); }
+.section h2 a { color: var(--text); text-decoration: none; }
+.section h2 a:hover { text-decoration: underline; }
+.section > .wrap > .lead { margin-bottom: var(--sp-6); }
+.section p + p { margin-top: var(--sp-4); }
+
+.steps, .answers { list-style: none; padding: 0; display: grid; gap: var(--sp-4); }
+@media (width >= 60rem) { .steps, .answers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); } }
+.steps > li, .answers > li { padding: var(--sp-4); background: var(--bg); border: 1px solid var(--border-subtle); border-radius: var(--radius); }
+.steps > li > a, .answers > li > a { display: block; font-size: var(--fs-lg); line-height: var(--lh-lg); font-weight: 700; margin-bottom: var(--sp-1); }
+.steps > li > p, .answers > li > p { color: var(--text-muted); }
+.steps { counter-reset: step; }
+.steps > li { counter-increment: step; border-top: 4px solid var(--accent); border-radius: 0 0 var(--radius) var(--radius); }
+.steps > li::before { content: "Step " counter(step); display: block; font-size: var(--fs-sm); line-height: var(--lh-sm); font-weight: 600; color: var(--text-muted); margin-bottom: var(--sp-1); }
+
+.page { display: grid; gap: var(--sp-12); padding-block: var(--sp-8) var(--sp-12); }
+.page > article { min-width: 0; }
+@media (width >= 60rem) {
+  .page { grid-template-columns: var(--side-nav-width) minmax(0, 1fr); }
+  .side-nav { order: -1; }
+}
+.page > article > :is(h1, .lead, .crumbs, .small-print), .not-found > * { max-width: 42rem; }
+.page h1, .not-found h1 { font-size: var(--fs-2xl); line-height: var(--lh-2xl); margin-bottom: var(--sp-3); text-wrap: balance; }
+.page .lead { margin-bottom: var(--sp-6); }
+.page .steps, .page .answers { grid-template-columns: minmax(0, 42rem); }
+.crumbs { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--text-muted); margin-bottom: var(--sp-2); }
+.crumbs a { color: var(--text-muted); }
+.not-found { padding-block: var(--sp-12); }
+
+.side-nav { font-size: var(--fs-md); border-top: 1px solid var(--border-subtle); padding-top: var(--sp-6); }
+@media (width >= 60rem) { .side-nav { border-top: 0; padding-top: 0; } }
+.side-nav h2 { font-size: var(--fs-sm); line-height: var(--lh-sm); font-weight: 600; margin-bottom: var(--sp-1); }
+.side-nav h2 a { color: var(--text-muted); text-decoration: none; }
+.side-nav ul { list-style: none; padding: 0; margin-bottom: var(--sp-6); }
+.side-nav li a { display: block; padding: var(--sp-1) var(--sp-3); margin-left: calc(-1 * var(--sp-3)); color: var(--text); text-decoration: none; border-left: 4px solid transparent; }
+.side-nav a:hover { text-decoration: underline; }
+.side-nav li a[aria-current] { font-weight: 700; border-left-color: var(--primary); }
+@media (pointer: coarse) { .side-nav li a { padding-block: 10px; } }
+
+/* Text keeps a reading width; screenshots take the column's. */
+.prose > :is(p, ul, h2, h3), .prose > ol > li > :not(figure) { max-width: 42rem; }
+.prose p, .prose ul, .prose ol { margin-bottom: var(--sp-4); }
+.prose h2 { font-size: var(--fs-xl); line-height: var(--lh-xl); margin: var(--sp-8) 0 var(--sp-3); }
+.prose h3 { font-size: var(--fs-lg); line-height: var(--lh-lg); margin: var(--sp-6) 0 var(--sp-2); }
+.prose ul { padding-left: var(--sp-6); }
+.prose li { margin-bottom: var(--sp-2); }
+.prose li > p:last-child { margin-bottom: 0; }
+
+.prose > ol { list-style: none; padding: 0; counter-reset: step; }
+.prose > ol > li { counter-increment: step; position: relative; padding-left: 44px; margin-bottom: var(--sp-6); }
+.prose > ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: #fff;
+  background: var(--nav);
+}
+.prose > ol > li > p { margin-bottom: var(--sp-3); }
+
+.shot { margin-block: var(--sp-3) var(--sp-6); }
+.shot img { width: 100%; border-radius: 8px; }
+.shot.is-phone img { width: min(100%, 340px); }
+.shot.is-tablet img { width: min(100%, 640px); }
+.shot a:focus-visible { display: block; }
+/* On a phone a step's picture takes the page's width, not the step's indent. */
+@media (width < 40rem) { .prose > ol > li > .shot { margin-left: -44px; } }
+.hero .shot { margin: 0; }
+
+.next { margin-top: var(--sp-8); }
+.small-print { margin-top: var(--sp-8); padding-top: var(--sp-4); border-top: 1px solid var(--border-subtle); font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--text-muted); }
+
+.site-footer { padding-bottom: var(--sp-8); }
+.site-footer p { padding-top: var(--sp-4); border-top: 1px solid var(--border-subtle); }

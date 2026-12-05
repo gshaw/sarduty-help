@@ -1,0 +1,14 @@
+# Hugo build output
+public
+resources
+.hugo_build.lock
+
+# Editor and agent tooling
+.vscode
+.claude
+
+# macOS
+.DS_Store
+
+# Wrangler's local cache
+.wrangler
