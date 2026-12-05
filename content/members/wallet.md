@@ -48,7 +48,7 @@ In Wallet, the card shows your team's name and logo, your name, your photo, Stat
 
 Open the card in Wallet and hold its QR code up to the camera of whoever takes attendance. SAR Duty records that you arrived.
 
-![A green band on the iPad at the door reads Cameron Ruiz arrived at 20:17](scan.png)
+![A green band on the iPad at the door reads Cameron Ruiz arrived, with the time](scan.png)
 
 ## What someone who scans your card sees
 

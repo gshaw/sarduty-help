@@ -20,15 +20,15 @@ keywords: [check in, check-in, sign in, sign-in, sign out, kiosk, scanner, scan,
 
 4. Each member holds their ID card up to the camera. A green band and a rising tone mean they arrived.
 
-   ![A green band reads Cameron Ruiz arrived at 20:17, and Cameron is listed under Recorded](door-scan.png)
+   ![A green band reads Cameron Ruiz arrived, with the time, and Cameron is listed under Recorded](door-scan.png)
 
 5. For a member with no card, select **Record arrival** beside their name. Anyone not on the list is under **Find a member by name**.
 
-   ![Avery Chen arrived at 20:17, recorded with Record arrival, with Undo beside it](door-tap.png)
+   ![Avery Chen's arrival, recorded with Record arrival, with the time and Undo beside it](door-tap.png)
 
 6. As members go, select **Leaving** and scan each card again. A blue band and a falling tone mean they left. **Here now** lists who has not.
 
-   ![A blue band reads Cameron Ruiz left at 20:17. Here now lists Avery Chen](door-leave.png)
+   ![A blue band reads Cameron Ruiz left, with the time. Here now lists Avery Chen](door-leave.png)
 
 7. Afterwards, a team admin checks the times and sends them: see [Check and send the attendance](/start/send-attendance/).
 
