@@ -1,0 +1,7 @@
+{{- /* A search box (assets/js/search.js). The top bar has one on every page but the home
+       page, whose own is bigger and in the hero. Hidden until the script runs. */ -}}
+<form class="search{{ with .class }} {{ . }}{{ end }}" role="search" action="/" hidden>
+  <label class="visually-hidden" for="{{ .id }}">Search help</label>
+  <input id="{{ .id }}" type="search" name="q" placeholder="{{ .placeholder | default "Search help" }}" autocomplete="off" spellcheck="false">
+  <div class="search-results" hidden></div>
+</form>

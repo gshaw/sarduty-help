@@ -10,11 +10,9 @@
       <a class="brand" href="{{ site.Params.app }}">SAR <span>Duty</span></a>
       <span class="site-bar-slash" aria-hidden="true">/</span>
       <a class="site-bar-area" href="/">Help</a>
-      <form class="search" id="search" role="search" action="/" hidden>
-        <label class="visually-hidden" for="search-input">Search help</label>
-        <input id="search-input" type="search" name="q" placeholder="Search help" autocomplete="off" spellcheck="false">
-        <div class="search-results" id="search-results" hidden></div>
-      </form>
+      {{- if not .IsHome }}
+      {{ partial "search.html" (dict "id" "search-bar") }}
+      {{- end }}
       <a class="site-bar-link" href="{{ site.Params.app }}/login">Log in</a>
     </div>
   </header>

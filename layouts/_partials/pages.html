@@ -1,14 +1,17 @@
 {{- /* A section's pages, each with its one-line answer. A section with `steps: true`
-       numbers them: they are done in order. */ -}}
-{{- if .Params.steps }}
+       numbers them: they are done in order, so it always shows them all. Any other
+       section shows its first `limit` pages by weight, and the caller links to the rest. */ -}}
+{{- $section := .section -}}
+{{- $pages := $section.RegularPages.ByWeight -}}
+{{- if $section.Params.steps }}
 <ol class="steps">
-  {{- range .RegularPages.ByWeight }}
+  {{- range $pages }}
   <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><p>{{ .Description }}</p></li>
   {{- end }}
 </ol>
 {{- else }}
 <ul class="answers">
-  {{- range .RegularPages.ByWeight }}
+  {{- range first (.limit | default (len $pages)) $pages }}
   <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><p>{{ .Description }}</p></li>
   {{- end }}
 </ul>

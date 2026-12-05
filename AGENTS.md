@@ -49,9 +49,18 @@ no alt text.
 
 ## Writing a page
 
-One page answers one question. Add a file to `content/start/` or `content/questions/`
-and it shows on the home page, in the side navigation and in search. Nothing else needs
-editing.
+One page answers one question. Add a file to a section and it shows in that section's
+list, the side navigation and search. Nothing else needs editing.
+
+| Section              | Who reads it                     | What goes there                           |
+| -------------------- | -------------------------------- | ----------------------------------------- |
+| `content/start/`     | A team admin in their first week | The steps to a first attendance, in order |
+| `content/questions/` | A team still deciding            | What teams ask before they sign up        |
+| `content/team/`      | A team admin                     | A job they come back to, one per page     |
+| `content/members/`   | A member                         | What a team admin forwards to members     |
+
+The home page shows a section's first 3 pages by `weight` and links to the rest, so the
+3 lowest weights are the pages most readers need. Get started always shows every step.
 
 ```markdown
 ---
@@ -87,7 +96,7 @@ button to the next.
 ### Words
 
 The pages use the app's words, so a reader finds on screen what they read here. Follow
-the app's [writing guide](https://github.com/gshaw/sarduty/blob/main/Docs/writing.md),
+the app's [writing guide](https://github.com/gshaw/sarduty/blob/main/docs/writing.md),
 above all its glossary: "team admin", "ID card", "activity", "select", "log in".
 
 - Answer first, then the steps, then what to know.
@@ -101,13 +110,20 @@ above all its glossary: "team admin", "ID card", "activity", "select", "log in".
 ## Screenshots
 
 `assets/shots/*.png` are real pages of the app, showing Coast Range SAR, the made-up
-team. They are made in the app's repo with redline (its `Docs/mockups.md`): a dump test
+team. They are made in the app's repo, by topic, in its `tools/help-shots/`: a dump test
 renders the pages, and `shots.json` crops each to the part its step is about. Never edit
-one by hand or take one from a real team. To change a picture, change the round and
-shoot it again.
+one by hand or take one from a real team. To change a picture, change its topic there
+and shoot it again:
 
-The round that made these is in the app checkout's `tmp/mockups/help-site/`, which git
-ignores. It has no home in the app's repo yet.
+```sh
+tools/help-shots/shoot.sh team-letters   # in the app's checkout; copies the PNGs here
+```
+
+A picture's name starts with its topic (`letters-list.png`), except Get started's, which
+came first. The app's `docs/help-site.md` has the rest.
+
+As of 2026-12-04 `tools/help-shots/` is on the app's `help-shots` branch, which isn't
+merged or pushed. Until it is, shoot from that branch's checkout.
 
 ## The app's look
 
@@ -123,8 +139,12 @@ shooting again too, so both arrive in one PR.
 
 - `content/_index.md` is the home page: its `heading`, `lead` and `picture` are the top
   of the page, and its text the last section.
-- `layouts/home.html` lists every section's pages, so the home page never needs a link
-  added. `layouts/home.json` builds `/index.json`, which `assets/js/search.js` reads.
+- `layouts/home.html` lists each section's first pages, so the home page never needs a
+  link added. `layouts/home.json` builds `/index.json`, which `assets/js/search.js` reads.
+- `layouts/_partials/sidenav.html` lists the pages of the section the reader is in, and
+  one link to each other section. Never every page.
+- `layouts/_partials/search.html` is the search box: in the top bar on every page but the
+  home page, which has a bigger one in its hero.
 - `layouts/_markup/render-image.html` and `_partials/shot.html` draw a picture: half its
   pixel size at most, linked to the full picture so a phone can zoom.
 - `public/` is build output; it's gitignored.

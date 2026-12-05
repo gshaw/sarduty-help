@@ -12,7 +12,7 @@ SAR Duty is a website. Nobody installs anything: not members, not team admins, a
 
 1. They open the email from your team and select **Get your ID card**.
 
-   ![An email titled Your Coast Range SAR ID card, with a Get your ID card button](email.png)
+   ![An email titled Your Coast Range SAR ID card, with a Get your ID card button](card-email.png)
 
 2. They select **Add to Apple Wallet** or **Add to Google Wallet**. They do not log in.
 

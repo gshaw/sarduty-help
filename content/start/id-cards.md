@@ -26,7 +26,7 @@ A member shows their ID card to arrive at an activity. Anyone can scan its QR co
 
 An email with one button.
 
-![An email titled Your Coast Range SAR ID card, with a Get your ID card button](email.png)
+![An email titled Your Coast Range SAR ID card, with a Get your ID card button](card-email.png)
 
 **Get your ID card** opens the card's page. The member selects **Add to Apple Wallet** or **Add to Google Wallet**. They do not log in and they install nothing.
 

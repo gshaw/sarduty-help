@@ -4,7 +4,7 @@
     <p class="crumbs"><a href="/">Help</a></p>
     <h1>{{ .Title }}</h1>
     <p class="lead">{{ .Description }}</p>
-    {{ partial "pages.html" . }}
+    {{ partial "pages.html" (dict "section" .) }}
     <div class="prose">{{ .Content }}</div>
   </article>
   {{ partial "sidenav.html" . }}

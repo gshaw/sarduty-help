@@ -4,6 +4,7 @@
     <div>
       <h1>{{ .Params.heading }}</h1>
       <p class="lead">{{ .Params.lead }}</p>
+      {{ partial "search.html" (dict "id" "search-home" "class" "is-hero" "placeholder" .Params.search) }}
       <div class="cta">
         <a class="btn btn-primary" href="{{ (site.GetPage "/start").RelPermalink }}">Get started</a>
         <a class="btn" href="{{ site.Params.app }}/demo">Try a demo</a>
@@ -13,16 +14,27 @@
     {{ partial "shot.html" (dict "name" "scan" "alt" .Params.picture "page" . "eager" true) }}
   </div>
 </section>
-{{ range $i, $section := site.Sections.ByWeight }}
-<section class="section{{ if eq (mod $i 2) 1 }} is-alt{{ end }}">
+{{- /* A section past `show` pages shows its first ones and links to the rest, so the home
+       page stays one screen per section however many pages there are. */ -}}
+{{- $show := 3 }}
+{{- $shown := 0 }}
+{{ range site.Sections.ByWeight }}
+{{- if .RegularPages }}
+<section class="section{{ if eq (mod $shown 2) 1 }} is-alt{{ end }}">
   <div class="wrap">
     <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
     <p class="lead">{{ .Description }}</p>
-    {{ partial "pages.html" . }}
+    {{ partial "pages.html" (dict "section" . "limit" $show) }}
+    {{- $count := len .RegularPages }}
+    {{- if and (not .Params.steps) (gt $count $show) }}
+    <p class="more"><a href="{{ .RelPermalink }}">All {{ $count }} pages in {{ .Title }}</a></p>
+    {{- end }}
   </div>
 </section>
+{{- $shown = add $shown 1 }}
+{{- end }}
 {{ end }}
-<section class="section">
+<section class="section{{ if eq (mod $shown 2) 1 }} is-alt{{ end }}">
   <div class="wrap measure">
     {{ .Content }}
   </div>

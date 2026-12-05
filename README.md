@@ -4,9 +4,9 @@ Help pages for [SAR Duty](https://sarduty.com), to live at help.sarduty.com.
 
 ## Write a page
 
-Add a Markdown file to `content/start/` or `content/questions/`. It shows on the home
-page, in the side navigation and in search. [AGENTS.md](AGENTS.md) has the front matter
-and the writing rules.
+Add a Markdown file to a section in `content/`: `start`, `questions`, `team` or
+`members`. It shows in the section's list, the side navigation and search.
+[AGENTS.md](AGENTS.md) has the front matter and the writing rules.
 
 ## Develop
 
