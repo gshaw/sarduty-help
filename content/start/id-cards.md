@@ -18,7 +18,7 @@ A member shows their ID card to arrive at an activity. Anyone can scan its QR co
 
 3. Check your members' photos. A member gets a card only once your team's records have a photo of them. **Members without a photo**, under Every member gets a card, lists who has none.
 
-4. Try a few members first. Open a member, select the **ID Card** tab, then select **Issue ID card**.
+4. Try a few members first. Open a member, select the **ID card** tab, then select **Issue ID card**.
 
 5. Turn on **Every member gets a card**. Every current member with a photo gets a card by email. Members who join later, or add a photo later, get theirs at the next refresh.
 

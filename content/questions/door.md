@@ -20,7 +20,7 @@ The device opens SAR Duty's Take attendance page in its browser and reads each I
 
 You do not need one. A USB or Bluetooth scanner works on a laptop or an iPad if your team prefers it to a camera.
 
-Buy a **2D imager that reads phone screens**. A 1D laser scanner cannot read the QR code on an ID card.
+Buy a 2D imager that reads phone screens. A 1D laser scanner cannot read the QR code on an ID card.
 
 ## What the door needs
 

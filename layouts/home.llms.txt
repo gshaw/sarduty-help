@@ -1,0 +1,14 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+Each page answers one question. Add index.md to a page's address for plain Markdown.
+The app is {{ site.Params.app }}, and what it offers agents is at {{ site.Params.app }}/llms.txt.
+{{ range site.Sections.ByWeight }}{{ if .RegularPages }}
+## {{ .Title }}
+
+{{ .Description }}
+
+{{ range .RegularPages.ByWeight -}}
+- [{{ .Title }}]({{ .Permalink }}index.md): {{ .Description }}
+{{ end }}{{ end }}{{ end }}

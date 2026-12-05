@@ -30,8 +30,13 @@ out=$(markdownlint-cli2 '**/*.md' 2>&1) && echo "Markdown lint passed" || { echo
 depends = ["build"]
 run = "lychee --offline --no-progress --root-dir \"$PWD/public\" 'public/**/*.html'"
 
+# A help address never changes: urls.txt lists every one, and each must still have a page.
+[tasks.urls]
+depends = ["build"]
+run = "scripts/check-urls.sh"
+
 [tasks.check]
-depends = ["spell", "markdownlint", "links"]
+depends = ["spell", "markdownlint", "links", "urls"]
 
 # The app's look: its design tokens and fonts, copied from a checkout beside this one.
 # Run it when the app's look changes, with the new screenshots. See AGENTS.md.

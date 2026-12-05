@@ -9,7 +9,7 @@ keywords: [signup, register, join, create account, onboarding, API key, token, D
 ## What you need
 
 - **Owner or Editor access to your team in D4H.** That access is what makes you a team admin in SAR Duty.
-- **A D4H access key** from a member with Owner or Editor access. Best is a member named "SAR Duty", so the changes SAR Duty makes show under that name in D4H. D4H explains [how to create an access key](https://help.d4h.com/article/377-obtaining-an-api-access-key).
+- **A D4H access key.** It comes from a member with Owner or Editor access. Best is a member named "SAR Duty", so the changes SAR Duty makes show under that name in D4H. D4H explains [how to create an access key](https://help.d4h.com/article/377-obtaining-an-api-access-key).
 
 ## Steps
 

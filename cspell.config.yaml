@@ -15,6 +15,7 @@ ignorePaths:
 words:
   - devhost
   - gshaw
+  - llms # /llms.txt, the list of pages for agents
   - noindex
   - sarduty
   - signup # sarduty.com/signup

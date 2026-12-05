@@ -1,0 +1,12 @@
+# Every address this site has published. A line is never deleted: see "An address never
+# changes" in AGENTS.md. scripts/check-urls.sh reads it.
+/
+/members/
+/questions/
+/questions/door/
+/questions/members-app/
+/start/
+/start/id-cards/
+/start/sign-up/
+/start/take-attendance/
+/team/

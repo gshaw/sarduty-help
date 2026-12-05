@@ -32,7 +32,7 @@ theme, Hugo modules, build steps or JavaScript libraries unless asked.
 
 ```sh
 mise run dev       # https://sh.dev.gshaw.ca, hugo on :4023 with live reload
-mise run check     # build + spell + markdownlint + internal links
+mise run check     # build + spell + markdownlint + internal links + addresses
 mise run brand     # copy the app's tokens and fonts from ../sarduty
 mise run deploy    # guard, check, wait for the build, verify
 ```
@@ -40,8 +40,9 @@ mise run deploy    # guard, check, wait for the build, verify
 `sh.dev.gshaw.ca` needs a block in `~/.config/devhost/Caddyfile` (dotfiles) before it
 answers; 4023 is in sarduty's port block.
 
-**Read the counts, not just the exit code.** lychee prints `N OK` and cspell prints
-`Files checked: N`. A green run over zero files checked nothing.
+**Read the counts, not just the exit code.** lychee prints `N OK`, cspell prints
+`Files checked: N`, and the address check prints `Addresses kept: N`. A green run over
+zero files checked nothing.
 
 The build runs with `--panicOnWarning`, and the layouts stop it on a page with no
 `description` or `lastmod`, a picture that isn't in `assets/shots/`, or a picture with
@@ -93,6 +94,17 @@ A new section is a folder with an `_index.md` (`title`, `description`, `weight`)
 `steps: true` when its pages are done in order: they are numbered, and each ends with a
 button to the next.
 
+### An address never changes
+
+The app, emails, and other people's notes link to these pages. `urls.txt` lists every
+address the site has published, and `mise run check` fails when one has no page.
+
+- A new page: add its address to `urls.txt`. The check names it.
+- A renamed or moved page: give it `aliases: [/old/address/]` in its front matter, and
+  leave the old line in `urls.txt`.
+- Never delete a line from `urls.txt`. A page that is gone redirects to the page that
+  answers its question now.
+
 ### Words
 
 The pages use the app's words, so a reader finds on screen what they read here. Follow
@@ -103,6 +115,9 @@ above all its glossary: "team admin", "ID card", "activity", "select", "log in".
 - Steps are a numbered list, one action each. Name a button or tab in bold, as it reads
   in the app. Seven steps at most: a longer page is two pages, or a sign the app is too
   hard there, and that's worth an issue on the app.
+- Bold is for a name in the app and nothing else, except a lead-in that ends its
+  sentence (`**A phone.**`). The app's `tools/help-shots/names.py` looks for every other
+  bold phrase in the app's own pages, and fails on one it can't find.
 - Say what SAR Duty doesn't do. "Take attendance does not work offline" saves a team an
   evening.
 - Made-up people and teams only: Coast Range SAR and its cast, as in the screenshots.
@@ -147,6 +162,9 @@ shooting again too, so both arrive in one PR.
   home page, which has a bigger one in its hero.
 - `layouts/_markup/render-image.html` and `_partials/shot.html` draw a picture: half its
   pixel size at most, linked to the full picture so a phone can zoom.
+- `layouts/home.llms.txt` builds `/llms.txt`, the list of pages for agents, and
+  `layouts/page.markdown.md` builds each page again as Markdown at `index.md`, with a
+  picture's alt text in place of the picture. sarduty.com does the same for its pages.
 - `public/` is build output; it's gitignored.
 
 ## Deliberate decisions

@@ -4,6 +4,9 @@
 {{- $description := or .Description site.Params.description }}
 <meta name="description" content="{{ $description | plainify }}">
 <link rel="canonical" href="{{ .Permalink }}">
+{{- with .OutputFormats.Get "markdown" }}
+<link rel="alternate" type="text/markdown" href="{{ .RelPermalink }}">
+{{- end }}
 <meta property="og:title" content="{{ .Title }}">
 <meta property="og:description" content="{{ $description | plainify }}">
 <meta property="og:url" content="{{ .Permalink }}">
