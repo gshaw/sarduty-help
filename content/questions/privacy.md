@@ -76,7 +76,7 @@ Deleting a team removes everything SAR Duty holds for it. Nothing in D4H changes
 
 ## Good to know
 
-- **A deleted team is kept for 7 days.** The server holds a copy for that long, in case the delete was a mistake.
+- **A deleted team is not gone at once.** The server keeps a copy for 7 days, in case the delete was a mistake. A backup made before the delete still holds the team's data. Ask [privacy@sarduty.com](mailto:privacy@sarduty.com) how long backups are kept.
 - **Logins outlast a team.** A login is only an email, and may reach another team, so deleting a team leaves it.
 - **A member deleted in D4H stays in SAR Duty.** Members and activities are never removed from SAR Duty's copy, because attendance and tax credit letters point at them. A member deleted in D4H is marked retired and keeps their contact details.
 - **Logins are recorded for 90 days.** Each login and each try, with the email or number typed and the IP address.

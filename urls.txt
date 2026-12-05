@@ -2,11 +2,25 @@
 # changes" in AGENTS.md. scripts/check-urls.sh reads it.
 /
 /members/
+/members/log-in/
+/members/tax-credit-letter/
+/members/wallet/
+/members/your-membership/
 /questions/
+/questions/d4h-changes/
+/questions/d4h/
 /questions/door/
 /questions/members-app/
+/questions/privacy/
 /start/
 /start/id-cards/
+/start/send-attendance/
 /start/sign-up/
 /start/take-attendance/
 /team/
+/team/lost-id-card/
+/team/member-logins/
+/team/member-photos/
+/team/replies/
+/team/tax-credit-letter-setup/
+/team/tax-credit-letters/
