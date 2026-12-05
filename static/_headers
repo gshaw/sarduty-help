@@ -1,0 +1,4 @@
+# Until Gerry has reviewed the site and SAR Duty links to it: keep it out of search.
+# Delete this file to launch. See "Not launched yet" in AGENTS.md.
+/*
+  X-Robots-Tag: noindex

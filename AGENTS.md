@@ -11,9 +11,17 @@ and a team still deciding sees that it will.
 The app is a separate repo, [gshaw/sarduty](https://github.com/gshaw/sarduty). Nothing
 here needs the app to build.
 
-**Not live yet** (2026-12-04): there is no GitHub repo, Worker or DNS record. The deploy
-tasks and `wrangler.jsonc` are the standard ones from Gerry's other sites, ready for
-when there is.
+## Not launched yet
+
+Since 2026-12-04 the site is live at help.sarduty.com so Gerry can review it, and
+nothing links to it. Until he says so:
+
+- No link to it from the app, sarduty.com, an email, an issue, or this repo's GitHub
+  homepage field.
+- `static/_headers` sends `X-Robots-Tag: noindex` on every page.
+
+To launch: delete `static/_headers`, set the repo's homepage, and add the app's links.
+Then delete this section.
 
 ## Guiding principle
 

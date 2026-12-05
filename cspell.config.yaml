@@ -15,5 +15,6 @@ ignorePaths:
 words:
   - devhost
   - gshaw
+  - noindex
   - sarduty
   - signup # sarduty.com/signup
