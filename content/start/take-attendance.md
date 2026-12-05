@@ -30,15 +30,13 @@ keywords: [check in, check-in, sign in, sign-in, sign out, kiosk, scanner, scan,
 
    ![A blue band reads Cameron Ruiz left at 20:17. Here now lists Avery Chen](door-leave.png)
 
-7. Afterwards, a team admin selects **Send attendance**, checks the times, and selects **Review changes**. Uncheck any change that is wrong, then send.
-
-   ![The activity's Attendance page, with each member's arrival and departure times and a Review changes button](attendance.png)
+7. Afterwards, a team admin checks the times and sends them: see [Check and send the attendance](/start/send-attendance/).
 
 ## Good to know
 
 - **Nothing changes in D4H until a team admin sends.** Scans stay in SAR Duty, so a wrong scan is fixed with **Undo** before anyone else sees it.
 - **Times follow the activity.** Arriving within 30 minutes of the start counts as the start. Leaving within 30 minutes of the end counts as the end. A member with no leaving scan gets the end time.
-- **Members who signed up and did not arrive are marked absent** when you send. Uncheck anyone who came.
+- **Members who signed up and did not arrive are marked absent.** That happens when a team admin sends, and they uncheck anyone who came.
 - **Team admins take attendance at any time.** On a team with member logins, any member takes it from 2 hours before the activity starts until 2 hours after it ends.
 - **Only your team's active ID cards count.** Another team's card, or a cancelled one, records nothing.
 - **Catching up from a paper list?** Select **Set the time**, then record each member at the time they arrived.
