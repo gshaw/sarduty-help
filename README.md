@@ -14,7 +14,7 @@ Add a Markdown file to a section in `content/`: `start`, `questions`, `team` or
 brew install mise
 mise install       # Hugo, Node, cspell, markdownlint, lychee
 mise run dev       # https://sh.dev.gshaw.ca with live reload
-mise run check     # build, spell check, Markdown lint, internal links
+mise run check     # build, spell check, Markdown lint, internal links, addresses
 ```
 
 ## Powered By

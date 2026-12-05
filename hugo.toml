@@ -5,9 +5,17 @@ disableHugoGeneratorInject = true
 # No sitemap, robots.txt or feed: see "Deliberate decisions" in AGENTS.md.
 disableKinds = ["taxonomy", "term", "rss", "sitemap", "robotstxt"]
 
-# The home page is also built as /index.json, the list the search box reads.
+# The home page is also built as /index.json, the list the search box reads, and as
+# /llms.txt, the list of pages for agents. Each page is also built as Markdown, index.md.
 [outputs]
-home = ["html", "json"]
+home = ["html", "json", "llms"]
+page = ["html", "markdown"]
+
+[outputFormats.llms]
+mediaType = "text/plain"
+baseName = "llms"
+isPlainText = true
+notAlternative = true
 
 # A picture on its own line is a figure, not a paragraph (layouts/_markup/render-image.html).
 [markup.goldmark.parser]
