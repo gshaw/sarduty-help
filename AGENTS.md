@@ -37,6 +37,8 @@ mise run brand     # copy the app's tokens and fonts from ../sarduty
 mise run deploy    # guard, check, wait for the build, verify
 ```
 
+Bunter deploys with `mise run deploy`, from a clean `main` or a detached worktree at `origin/main`.
+
 `sh.dev.gshaw.ca` needs a block in `~/.config/devhost/Caddyfile` (dotfiles) before it
 answers; 4023 is in sarduty's port block.
 
