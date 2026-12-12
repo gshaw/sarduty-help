@@ -60,8 +60,7 @@ echo "404 page works"
 """
 
 # Changes land through a squash-merged PR, and Workers Builds deploys main on its own.
-# This confirms it: main must match origin/main, then check, wait for the build, verify.
-# See Workshop's Tooling/deploy.md.
+# `site` is dotfiles' command, so this runs only on Gerry's Mac. See Workshop's Tooling/deploy.md.
 [tasks.deploy]
 run = "site deploy sarduty-help"
 
